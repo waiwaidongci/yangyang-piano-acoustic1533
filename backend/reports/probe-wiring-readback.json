@@ -1,0 +1,1085 @@
+{
+  "case": {
+    "case": "probe-wiring-shift-20261202",
+    "title": "换线探头频带归属与晚到对照冲突处置",
+    "seed": 20261202,
+    "threshold": 0.82,
+    "components": 2,
+    "tolerance": 2.0,
+    "generated_for": "2026-12-02 早班交接",
+    "timeline": [
+      {
+        "at": "2026-11-28T08:30+08:00",
+        "event": "analyst 导入四个自有批次"
+      },
+      {
+        "at": "2026-11-28T09:40+08:00",
+        "event": "同次触键 on-time 对照入账，跨批对到 STD-GRAND-01，旧归属唯一"
+      },
+      {
+        "at": "2026-11-30T16:40+08:00",
+        "event": "A/B/C 三批报告审核签署并发布；D 批未过门槛被拒"
+      },
+      {
+        "at": "2026-12-02T07:55+08:00",
+        "event": "late 对照记录补录，接线路径冲突"
+      },
+      {
+        "at": "2026-12-02T08:10+08:00",
+        "event": "B 批旧归属计算晚回（RUN-BETA-OLD-LATE），按规则不计入恢复依据"
+      },
+      {
+        "at": "2026-12-02T08:20+08:00",
+        "event": "值班员运行最少舍弃接法枚举与批次处置回读"
+      }
+    ]
+  },
+  "standard_probe": {
+    "probe_id": "STD-GRAND-01",
+    "label": "标准探头（频带标签未换线）",
+    "bands": [
+      "band_125",
+      "band_250",
+      "band_500",
+      "band_1000",
+      "band_2000"
+    ]
+  },
+  "threshold": 0.82,
+  "tolerance": 2.0,
+  "summary": {
+    "batch_total": 4,
+    "continuing": 1,
+    "resumed": 1,
+    "stopped": 2,
+    "frozen_signed_reports": 3,
+    "ignored_stale_computations": 1,
+    "control_total": 41,
+    "late_control_total": 23
+  },
+  "decisions": [
+    {
+      "batch_id": "BAT-ALPHA-01",
+      "batch_name": "grand-piano-a15-alpha",
+      "probe_id": "P-ALPHA",
+      "old_attribution": {
+        "wiring": [
+          0,
+          1,
+          2,
+          4,
+          3
+        ],
+        "code": "W-0-1-2-4-3",
+        "mapping": {
+          "band_125": "band_125",
+          "band_250": "band_250",
+          "band_500": "band_500",
+          "band_1000": "band_2000",
+          "band_2000": "band_1000"
+        }
+      },
+      "reconciliation": {
+        "control_count": 8,
+        "min_discard": 0,
+        "optimal_count": 1,
+        "unique": true,
+        "confirmed_wiring": [
+          0,
+          1,
+          2,
+          4,
+          3
+        ],
+        "optimal_wirings": [
+          {
+            "wiring": [
+              0,
+              1,
+              2,
+              4,
+              3
+            ],
+            "code": "W-0-1-2-4-3",
+            "mapping": {
+              "band_125": "band_125",
+              "band_250": "band_250",
+              "band_500": "band_500",
+              "band_1000": "band_2000",
+              "band_2000": "band_1000"
+            },
+            "discard_count": 0,
+            "retained_control_count": 8,
+            "retained_cost": 3.8851,
+            "satisfied_controls": [
+              "CTL-A-LA01",
+              "CTL-A-LA02",
+              "CTL-A-ON01",
+              "CTL-A-ON02",
+              "CTL-A-ON03",
+              "CTL-A-ON04",
+              "CTL-A-ON05",
+              "CTL-A-ON06"
+            ],
+            "discarded_controls": [],
+            "discarded_waves": []
+          }
+        ]
+      },
+      "late_control_ids": [
+        "CTL-A-LA01",
+        "CTL-A-LA02"
+      ],
+      "frozen_signed_report": {
+        "report_id": "RPT-ALPHA-01",
+        "run_id": "RUN-ALPHA-01",
+        "batch_id": "BAT-ALPHA-01",
+        "verdict": "approve",
+        "note": "Alpha 批在旧归属下 PCA 解释方差达标，审核通过并已发布。",
+        "attribution_code": "W-0-1-2-4-3",
+        "wiring": [
+          0,
+          1,
+          2,
+          4,
+          3
+        ],
+        "variance_kept": 0.99772,
+        "threshold": 0.82,
+        "dataset_sha256": "dad046263bd639f658b932f0b2db6b7480ded80a5147e9c9a94ab02d6ad86277",
+        "signed_at": "2026-11-30T16:40:00+08:00",
+        "basis": "reviewer approved successful PCA run on the on-time attribution"
+      },
+      "basis_preserved": true,
+      "stale_computations": [],
+      "stop_reasons": [],
+      "involved_control_ids": [
+        "CTL-A-LA01",
+        "CTL-A-LA02"
+      ],
+      "state": "continue_release",
+      "reason_code": "old_attribution_still_unique",
+      "confirmed_wiring": [
+        0,
+        1,
+        2,
+        4,
+        3
+      ],
+      "recompute": null,
+      "release_allowed": true
+    },
+    {
+      "batch_id": "BAT-BETA-02",
+      "batch_name": "grand-piano-a15-beta",
+      "probe_id": "P-BETA",
+      "old_attribution": {
+        "wiring": [
+          1,
+          0,
+          2,
+          3,
+          4
+        ],
+        "code": "W-1-0-2-3-4",
+        "mapping": {
+          "band_125": "band_250",
+          "band_250": "band_125",
+          "band_500": "band_500",
+          "band_1000": "band_1000",
+          "band_2000": "band_2000"
+        }
+      },
+      "reconciliation": {
+        "control_count": 11,
+        "min_discard": 4,
+        "optimal_count": 1,
+        "unique": true,
+        "confirmed_wiring": [
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "optimal_wirings": [
+          {
+            "wiring": [
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "code": "W-4-3-2-1-0",
+            "mapping": {
+              "band_125": "band_2000",
+              "band_250": "band_1000",
+              "band_500": "band_500",
+              "band_1000": "band_250",
+              "band_2000": "band_125"
+            },
+            "discard_count": 4,
+            "retained_control_count": 7,
+            "retained_cost": 3.053863,
+            "satisfied_controls": [
+              "CTL-B-LA01",
+              "CTL-B-LA02",
+              "CTL-B-LA03",
+              "CTL-B-LA04",
+              "CTL-B-LA05",
+              "CTL-B-LA06",
+              "CTL-B-LA07"
+            ],
+            "discarded_controls": [
+              "CTL-B-ON01",
+              "CTL-B-ON02",
+              "CTL-B-ON03",
+              "CTL-B-ON04"
+            ],
+            "discarded_waves": [
+              "on_time"
+            ]
+          }
+        ]
+      },
+      "late_control_ids": [
+        "CTL-B-LA01",
+        "CTL-B-LA02",
+        "CTL-B-LA03",
+        "CTL-B-LA04",
+        "CTL-B-LA05",
+        "CTL-B-LA06",
+        "CTL-B-LA07"
+      ],
+      "frozen_signed_report": {
+        "report_id": "RPT-BETA-01",
+        "run_id": "RUN-BETA-01",
+        "batch_id": "BAT-BETA-02",
+        "verdict": "approve",
+        "note": "Beta 批旧归属报告已签；晚到对照入账后该依据冻结留档。",
+        "attribution_code": "W-1-0-2-3-4",
+        "wiring": [
+          1,
+          0,
+          2,
+          3,
+          4
+        ],
+        "variance_kept": 0.995856,
+        "threshold": 0.82,
+        "dataset_sha256": "030035e418f7043b2efef673e621da9045847f4a2642a93405a9abe9d7a05e1a",
+        "signed_at": "2026-11-30T16:40:00+08:00",
+        "basis": "reviewer approved successful PCA run on the on-time attribution"
+      },
+      "basis_preserved": true,
+      "stale_computations": [
+        {
+          "computation_id": "CALC-BETA-OLD-LATE",
+          "run_id": "RUN-BETA-OLD-LATE",
+          "returned_late": true,
+          "bound_wiring": [
+            1,
+            0,
+            2,
+            3,
+            4
+          ],
+          "bound_code": "W-1-0-2-3-4",
+          "variance_kept": 0.995856,
+          "ignored": true,
+          "ignore_reason": "late_returned_old_computation_not_counted"
+        }
+      ],
+      "stop_reasons": [],
+      "involved_control_ids": [
+        "CTL-B-LA01",
+        "CTL-B-LA02",
+        "CTL-B-LA03",
+        "CTL-B-LA04",
+        "CTL-B-LA05",
+        "CTL-B-LA06",
+        "CTL-B-LA07",
+        "CTL-B-ON01",
+        "CTL-B-ON02",
+        "CTL-B-ON03",
+        "CTL-B-ON04"
+      ],
+      "state": "resumed",
+      "reason_code": "new_attribution_gate_passed",
+      "confirmed_wiring": [
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "recompute": {
+        "wiring": [
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "code": "W-4-3-2-1-0",
+        "mapping": {
+          "band_125": "band_2000",
+          "band_250": "band_1000",
+          "band_500": "band_500",
+          "band_1000": "band_250",
+          "band_2000": "band_125"
+        },
+        "components": 2,
+        "variance_kept": 0.995856,
+        "threshold": 0.82,
+        "gate_passed": true,
+        "gate_rule": {
+          "metric": "variance_kept",
+          "operator": ">=",
+          "threshold": 0.82,
+          "success_action": "deploy_sound_projection",
+          "fallback_action": "sample_more_hammer_strikes"
+        },
+        "loadings": [
+          {
+            "component": 1,
+            "loadings": {
+              "band_125": 0.457885,
+              "band_250": 0.488326,
+              "band_500": 0.556168,
+              "band_1000": 0.383846,
+              "band_2000": 0.308575
+            }
+          },
+          {
+            "component": 2,
+            "loadings": {
+              "band_125": -0.426422,
+              "band_250": -0.364866,
+              "band_500": -0.048937,
+              "band_1000": 0.543481,
+              "band_2000": 0.622311
+            }
+          }
+        ],
+        "means": {
+          "band_125": 24.953717,
+          "band_250": 29.713058,
+          "band_500": 45.179783,
+          "band_1000": 42.2297,
+          "band_2000": 44.418958
+        },
+        "scales": {
+          "band_125": 18.58168,
+          "band_250": 18.625178,
+          "band_500": 16.542094,
+          "band_1000": 13.047269,
+          "band_2000": 11.098664
+        },
+        "median_error": 0.074138,
+        "review_ids": [
+          "BAT-BETA-02-s-006",
+          "BAT-BETA-02-s-042",
+          "BAT-BETA-02-s-062",
+          "BAT-BETA-02-s-084",
+          "BAT-BETA-02-s-108",
+          "BAT-BETA-02-s-115"
+        ],
+        "record_count": 120
+      },
+      "release_allowed": true,
+      "invalidation": {
+        "old_code": "W-1-0-2-3-4",
+        "new_code": "W-4-3-2-1-0",
+        "gate": {
+          "metric": "variance_kept",
+          "observed": 0.995856,
+          "threshold": 0.82,
+          "passed": true
+        }
+      }
+    },
+    {
+      "batch_id": "BAT-GAMMA-03",
+      "batch_name": "grand-piano-a15-gamma",
+      "probe_id": "P-GAMMA",
+      "old_attribution": {
+        "wiring": [
+          2,
+          3,
+          4,
+          0,
+          1
+        ],
+        "code": "W-2-3-4-0-1",
+        "mapping": {
+          "band_125": "band_500",
+          "band_250": "band_1000",
+          "band_500": "band_2000",
+          "band_1000": "band_125",
+          "band_2000": "band_250"
+        }
+      },
+      "reconciliation": {
+        "control_count": 11,
+        "min_discard": 7,
+        "optimal_count": 2,
+        "unique": false,
+        "confirmed_wiring": null,
+        "optimal_wirings": [
+          {
+            "wiring": [
+              1,
+              2,
+              3,
+              4,
+              0
+            ],
+            "code": "W-1-2-3-4-0",
+            "mapping": {
+              "band_125": "band_250",
+              "band_250": "band_500",
+              "band_500": "band_1000",
+              "band_1000": "band_2000",
+              "band_2000": "band_125"
+            },
+            "discard_count": 7,
+            "retained_control_count": 4,
+            "retained_cost": 1.517252,
+            "satisfied_controls": [
+              "CTL-C1-LA01",
+              "CTL-C1-LA02",
+              "CTL-C1-LA03",
+              "CTL-C1-LA04"
+            ],
+            "discarded_controls": [
+              "CTL-C-ON01",
+              "CTL-C-ON02",
+              "CTL-C-ON03",
+              "CTL-C2-LA01",
+              "CTL-C2-LA02",
+              "CTL-C2-LA03",
+              "CTL-C2-LA04"
+            ],
+            "discarded_waves": [
+              "late",
+              "on_time"
+            ]
+          },
+          {
+            "wiring": [
+              4,
+              0,
+              1,
+              2,
+              3
+            ],
+            "code": "W-4-0-1-2-3",
+            "mapping": {
+              "band_125": "band_2000",
+              "band_250": "band_125",
+              "band_500": "band_250",
+              "band_1000": "band_500",
+              "band_2000": "band_1000"
+            },
+            "discard_count": 7,
+            "retained_control_count": 4,
+            "retained_cost": 1.835203,
+            "satisfied_controls": [
+              "CTL-C2-LA01",
+              "CTL-C2-LA02",
+              "CTL-C2-LA03",
+              "CTL-C2-LA04"
+            ],
+            "discarded_controls": [
+              "CTL-C-ON01",
+              "CTL-C-ON02",
+              "CTL-C-ON03",
+              "CTL-C1-LA01",
+              "CTL-C1-LA02",
+              "CTL-C1-LA03",
+              "CTL-C1-LA04"
+            ],
+            "discarded_waves": [
+              "late",
+              "on_time"
+            ]
+          }
+        ]
+      },
+      "late_control_ids": [
+        "CTL-C1-LA01",
+        "CTL-C1-LA02",
+        "CTL-C1-LA03",
+        "CTL-C1-LA04",
+        "CTL-C2-LA01",
+        "CTL-C2-LA02",
+        "CTL-C2-LA03",
+        "CTL-C2-LA04"
+      ],
+      "frozen_signed_report": {
+        "report_id": "RPT-GAMMA-01",
+        "run_id": "RUN-GAMMA-01",
+        "batch_id": "BAT-GAMMA-03",
+        "verdict": "approve",
+        "note": "Gamma 批旧归属报告已签；晚到对照出现两条等优接法。",
+        "attribution_code": "W-2-3-4-0-1",
+        "wiring": [
+          2,
+          3,
+          4,
+          0,
+          1
+        ],
+        "variance_kept": 0.996643,
+        "threshold": 0.82,
+        "dataset_sha256": "097396fbe5b724439d2315734ec4327a98744530cf293c6294b96b92ad14d9c9",
+        "signed_at": "2026-11-30T16:40:00+08:00",
+        "basis": "reviewer approved successful PCA run on the on-time attribution"
+      },
+      "basis_preserved": true,
+      "stale_computations": [],
+      "stop_reasons": [
+        {
+          "code": "late_controls_conflict",
+          "detail": "Late controls (8 records: CTL-C1-LA01, CTL-C1-LA02, CTL-C1-LA03, CTL-C1-LA04, CTL-C2-LA01, CTL-C2-LA02, CTL-C2-LA03, CTL-C2-LA04) make the wiring path conflict; minimum discard is 7 across 2 optimal wiring(s).",
+          "late_control_ids": [
+            "CTL-C1-LA01",
+            "CTL-C1-LA02",
+            "CTL-C1-LA03",
+            "CTL-C1-LA04",
+            "CTL-C2-LA01",
+            "CTL-C2-LA02",
+            "CTL-C2-LA03",
+            "CTL-C2-LA04"
+          ]
+        },
+        {
+          "code": "multiple_minimum_discard_wirings",
+          "detail": "2 wirings all discard exactly 7 controls; attribution is not unique, so no single compression basis is confirmed.",
+          "optimal_codes": [
+            "W-1-2-3-4-0",
+            "W-4-0-1-2-3"
+          ]
+        }
+      ],
+      "involved_control_ids": [
+        "CTL-C-ON01",
+        "CTL-C-ON02",
+        "CTL-C-ON03",
+        "CTL-C1-LA01",
+        "CTL-C1-LA02",
+        "CTL-C1-LA03",
+        "CTL-C1-LA04",
+        "CTL-C2-LA01",
+        "CTL-C2-LA02",
+        "CTL-C2-LA03",
+        "CTL-C2-LA04"
+      ],
+      "state": "held_ambiguous",
+      "reason_code": "multiple_minimum_discard_wirings",
+      "confirmed_wiring": null,
+      "recompute": null,
+      "release_allowed": false
+    },
+    {
+      "batch_id": "BAT-DELTA-04",
+      "batch_name": "grand-piano-a15-delta",
+      "probe_id": "P-DELTA",
+      "old_attribution": {
+        "wiring": [
+          0,
+          2,
+          1,
+          3,
+          4
+        ],
+        "code": "W-0-2-1-3-4",
+        "mapping": {
+          "band_125": "band_125",
+          "band_250": "band_500",
+          "band_500": "band_250",
+          "band_1000": "band_1000",
+          "band_2000": "band_2000"
+        }
+      },
+      "reconciliation": {
+        "control_count": 11,
+        "min_discard": 5,
+        "optimal_count": 1,
+        "unique": true,
+        "confirmed_wiring": [
+          3,
+          4,
+          0,
+          1,
+          2
+        ],
+        "optimal_wirings": [
+          {
+            "wiring": [
+              3,
+              4,
+              0,
+              1,
+              2
+            ],
+            "code": "W-3-4-0-1-2",
+            "mapping": {
+              "band_125": "band_1000",
+              "band_250": "band_2000",
+              "band_500": "band_125",
+              "band_1000": "band_250",
+              "band_2000": "band_500"
+            },
+            "discard_count": 5,
+            "retained_control_count": 6,
+            "retained_cost": 2.476505,
+            "satisfied_controls": [
+              "CTL-D-LA01",
+              "CTL-D-LA02",
+              "CTL-D-LA03",
+              "CTL-D-LA04",
+              "CTL-D-LA05",
+              "CTL-D-LA06"
+            ],
+            "discarded_controls": [
+              "CTL-D-ON01",
+              "CTL-D-ON02",
+              "CTL-D-ON03",
+              "CTL-D-ON04",
+              "CTL-D-ON05"
+            ],
+            "discarded_waves": [
+              "on_time"
+            ]
+          }
+        ]
+      },
+      "late_control_ids": [
+        "CTL-D-LA01",
+        "CTL-D-LA02",
+        "CTL-D-LA03",
+        "CTL-D-LA04",
+        "CTL-D-LA05",
+        "CTL-D-LA06"
+      ],
+      "frozen_signed_report": null,
+      "basis_preserved": false,
+      "stale_computations": [],
+      "stop_reasons": [
+        {
+          "code": "late_controls_conflict",
+          "detail": "Late controls (6 records: CTL-D-LA01, CTL-D-LA02, CTL-D-LA03, CTL-D-LA04, CTL-D-LA05, CTL-D-LA06) make the wiring path conflict; minimum discard is 5 across 1 optimal wiring(s).",
+          "late_control_ids": [
+            "CTL-D-LA01",
+            "CTL-D-LA02",
+            "CTL-D-LA03",
+            "CTL-D-LA04",
+            "CTL-D-LA05",
+            "CTL-D-LA06"
+          ]
+        },
+        {
+          "code": "new_attribution_below_threshold",
+          "detail": "Recomputed under new attribution W-3-4-0-1-2: variance_kept=0.444526 < original threshold 0.82; handoff does not resume.",
+          "gate": {
+            "metric": "variance_kept",
+            "observed": 0.444526,
+            "threshold": 0.82,
+            "passed": false
+          }
+        }
+      ],
+      "involved_control_ids": [
+        "CTL-D-LA01",
+        "CTL-D-LA02",
+        "CTL-D-LA03",
+        "CTL-D-LA04",
+        "CTL-D-LA05",
+        "CTL-D-LA06",
+        "CTL-D-ON01",
+        "CTL-D-ON02",
+        "CTL-D-ON03",
+        "CTL-D-ON04",
+        "CTL-D-ON05"
+      ],
+      "state": "held_conflict",
+      "reason_code": "new_attribution_below_threshold",
+      "confirmed_wiring": [
+        3,
+        4,
+        0,
+        1,
+        2
+      ],
+      "recompute": {
+        "wiring": [
+          3,
+          4,
+          0,
+          1,
+          2
+        ],
+        "code": "W-3-4-0-1-2",
+        "mapping": {
+          "band_125": "band_1000",
+          "band_250": "band_2000",
+          "band_500": "band_125",
+          "band_1000": "band_250",
+          "band_2000": "band_500"
+        },
+        "components": 2,
+        "variance_kept": 0.444526,
+        "threshold": 0.82,
+        "gate_passed": false,
+        "gate_rule": {
+          "metric": "variance_kept",
+          "operator": ">=",
+          "threshold": 0.82,
+          "success_action": "deploy_sound_projection",
+          "fallback_action": "sample_more_hammer_strikes"
+        },
+        "loadings": [
+          {
+            "component": 1,
+            "loadings": {
+              "band_125": -0.497135,
+              "band_250": 0.223903,
+              "band_500": 0.632825,
+              "band_1000": -0.274289,
+              "band_2000": -0.476469
+            }
+          },
+          {
+            "component": 2,
+            "loadings": {
+              "band_125": -0.358878,
+              "band_250": -0.389308,
+              "band_500": 0.044824,
+              "band_1000": 0.818091,
+              "band_2000": -0.219918
+            }
+          }
+        ],
+        "means": {
+          "band_125": 41.710558,
+          "band_250": 41.781233,
+          "band_500": 40.038367,
+          "band_1000": 40.1093,
+          "band_2000": 39.106592
+        },
+        "scales": {
+          "band_125": 12.380372,
+          "band_250": 13.568914,
+          "band_500": 11.821993,
+          "band_1000": 12.339107,
+          "band_2000": 13.017722
+        },
+        "median_error": 1.488025,
+        "review_ids": [
+          "BAT-DELTA-04-s-010",
+          "BAT-DELTA-04-s-021",
+          "BAT-DELTA-04-s-022",
+          "BAT-DELTA-04-s-046",
+          "BAT-DELTA-04-s-047",
+          "BAT-DELTA-04-s-093"
+        ],
+        "record_count": 120
+      },
+      "release_allowed": false
+    }
+  ],
+  "stopped_batches": [
+    {
+      "batch_id": "BAT-GAMMA-03",
+      "batch_name": "grand-piano-a15-gamma",
+      "probe_id": "P-GAMMA",
+      "state": "held_ambiguous",
+      "reason_code": "multiple_minimum_discard_wirings",
+      "stop_reasons": [
+        {
+          "code": "late_controls_conflict",
+          "detail": "Late controls (8 records: CTL-C1-LA01, CTL-C1-LA02, CTL-C1-LA03, CTL-C1-LA04, CTL-C2-LA01, CTL-C2-LA02, CTL-C2-LA03, CTL-C2-LA04) make the wiring path conflict; minimum discard is 7 across 2 optimal wiring(s).",
+          "late_control_ids": [
+            "CTL-C1-LA01",
+            "CTL-C1-LA02",
+            "CTL-C1-LA03",
+            "CTL-C1-LA04",
+            "CTL-C2-LA01",
+            "CTL-C2-LA02",
+            "CTL-C2-LA03",
+            "CTL-C2-LA04"
+          ]
+        },
+        {
+          "code": "multiple_minimum_discard_wirings",
+          "detail": "2 wirings all discard exactly 7 controls; attribution is not unique, so no single compression basis is confirmed.",
+          "optimal_codes": [
+            "W-1-2-3-4-0",
+            "W-4-0-1-2-3"
+          ]
+        }
+      ],
+      "involved_control_ids": [
+        "CTL-C-ON01",
+        "CTL-C-ON02",
+        "CTL-C-ON03",
+        "CTL-C1-LA01",
+        "CTL-C1-LA02",
+        "CTL-C1-LA03",
+        "CTL-C1-LA04",
+        "CTL-C2-LA01",
+        "CTL-C2-LA02",
+        "CTL-C2-LA03",
+        "CTL-C2-LA04"
+      ],
+      "optimal_wirings": [
+        {
+          "wiring": [
+            1,
+            2,
+            3,
+            4,
+            0
+          ],
+          "code": "W-1-2-3-4-0",
+          "mapping": {
+            "band_125": "band_250",
+            "band_250": "band_500",
+            "band_500": "band_1000",
+            "band_1000": "band_2000",
+            "band_2000": "band_125"
+          },
+          "discard_count": 7,
+          "retained_control_count": 4,
+          "retained_cost": 1.517252,
+          "satisfied_controls": [
+            "CTL-C1-LA01",
+            "CTL-C1-LA02",
+            "CTL-C1-LA03",
+            "CTL-C1-LA04"
+          ],
+          "discarded_controls": [
+            "CTL-C-ON01",
+            "CTL-C-ON02",
+            "CTL-C-ON03",
+            "CTL-C2-LA01",
+            "CTL-C2-LA02",
+            "CTL-C2-LA03",
+            "CTL-C2-LA04"
+          ],
+          "discarded_waves": [
+            "late",
+            "on_time"
+          ]
+        },
+        {
+          "wiring": [
+            4,
+            0,
+            1,
+            2,
+            3
+          ],
+          "code": "W-4-0-1-2-3",
+          "mapping": {
+            "band_125": "band_2000",
+            "band_250": "band_125",
+            "band_500": "band_250",
+            "band_1000": "band_500",
+            "band_2000": "band_1000"
+          },
+          "discard_count": 7,
+          "retained_control_count": 4,
+          "retained_cost": 1.835203,
+          "satisfied_controls": [
+            "CTL-C2-LA01",
+            "CTL-C2-LA02",
+            "CTL-C2-LA03",
+            "CTL-C2-LA04"
+          ],
+          "discarded_controls": [
+            "CTL-C-ON01",
+            "CTL-C-ON02",
+            "CTL-C-ON03",
+            "CTL-C1-LA01",
+            "CTL-C1-LA02",
+            "CTL-C1-LA03",
+            "CTL-C1-LA04"
+          ],
+          "discarded_waves": [
+            "late",
+            "on_time"
+          ]
+        }
+      ]
+    },
+    {
+      "batch_id": "BAT-DELTA-04",
+      "batch_name": "grand-piano-a15-delta",
+      "probe_id": "P-DELTA",
+      "state": "held_conflict",
+      "reason_code": "new_attribution_below_threshold",
+      "stop_reasons": [
+        {
+          "code": "late_controls_conflict",
+          "detail": "Late controls (6 records: CTL-D-LA01, CTL-D-LA02, CTL-D-LA03, CTL-D-LA04, CTL-D-LA05, CTL-D-LA06) make the wiring path conflict; minimum discard is 5 across 1 optimal wiring(s).",
+          "late_control_ids": [
+            "CTL-D-LA01",
+            "CTL-D-LA02",
+            "CTL-D-LA03",
+            "CTL-D-LA04",
+            "CTL-D-LA05",
+            "CTL-D-LA06"
+          ]
+        },
+        {
+          "code": "new_attribution_below_threshold",
+          "detail": "Recomputed under new attribution W-3-4-0-1-2: variance_kept=0.444526 < original threshold 0.82; handoff does not resume.",
+          "gate": {
+            "metric": "variance_kept",
+            "observed": 0.444526,
+            "threshold": 0.82,
+            "passed": false
+          }
+        }
+      ],
+      "involved_control_ids": [
+        "CTL-D-LA01",
+        "CTL-D-LA02",
+        "CTL-D-LA03",
+        "CTL-D-LA04",
+        "CTL-D-LA05",
+        "CTL-D-LA06",
+        "CTL-D-ON01",
+        "CTL-D-ON02",
+        "CTL-D-ON03",
+        "CTL-D-ON04",
+        "CTL-D-ON05"
+      ],
+      "optimal_wirings": [
+        {
+          "wiring": [
+            3,
+            4,
+            0,
+            1,
+            2
+          ],
+          "code": "W-3-4-0-1-2",
+          "mapping": {
+            "band_125": "band_1000",
+            "band_250": "band_2000",
+            "band_500": "band_125",
+            "band_1000": "band_250",
+            "band_2000": "band_500"
+          },
+          "discard_count": 5,
+          "retained_control_count": 6,
+          "retained_cost": 2.476505,
+          "satisfied_controls": [
+            "CTL-D-LA01",
+            "CTL-D-LA02",
+            "CTL-D-LA03",
+            "CTL-D-LA04",
+            "CTL-D-LA05",
+            "CTL-D-LA06"
+          ],
+          "discarded_controls": [
+            "CTL-D-ON01",
+            "CTL-D-ON02",
+            "CTL-D-ON03",
+            "CTL-D-ON04",
+            "CTL-D-ON05"
+          ],
+          "discarded_waves": [
+            "on_time"
+          ]
+        }
+      ]
+    }
+  ],
+  "continuing_batches": [
+    {
+      "batch_id": "BAT-ALPHA-01",
+      "probe_id": "P-ALPHA",
+      "old_code": "W-0-1-2-4-3",
+      "involved_control_ids": [
+        "CTL-A-LA01",
+        "CTL-A-LA02"
+      ]
+    }
+  ],
+  "resumed_batches": [
+    {
+      "batch_id": "BAT-BETA-02",
+      "probe_id": "P-BETA",
+      "old_code": "W-1-0-2-3-4",
+      "new_code": "W-4-3-2-1-0",
+      "variance_kept": 0.995856,
+      "involved_control_ids": [
+        "CTL-B-LA01",
+        "CTL-B-LA02",
+        "CTL-B-LA03",
+        "CTL-B-LA04",
+        "CTL-B-LA05",
+        "CTL-B-LA06",
+        "CTL-B-LA07",
+        "CTL-B-ON01",
+        "CTL-B-ON02",
+        "CTL-B-ON03",
+        "CTL-B-ON04"
+      ]
+    }
+  ],
+  "frozen_signed_reports": [
+    {
+      "batch_id": "BAT-ALPHA-01",
+      "report_id": "RPT-ALPHA-01",
+      "run_id": "RUN-ALPHA-01",
+      "verdict": "approve",
+      "basis_code": "W-0-1-2-4-3",
+      "variance_kept": 0.99772,
+      "sha256": "dad046263bd639f658b932f0b2db6b7480ded80a5147e9c9a94ab02d6ad86277"
+    },
+    {
+      "batch_id": "BAT-BETA-02",
+      "report_id": "RPT-BETA-01",
+      "run_id": "RUN-BETA-01",
+      "verdict": "approve",
+      "basis_code": "W-1-0-2-3-4",
+      "variance_kept": 0.995856,
+      "sha256": "030035e418f7043b2efef673e621da9045847f4a2642a93405a9abe9d7a05e1a"
+    },
+    {
+      "batch_id": "BAT-GAMMA-03",
+      "report_id": "RPT-GAMMA-01",
+      "run_id": "RUN-GAMMA-01",
+      "verdict": "approve",
+      "basis_code": "W-2-3-4-0-1",
+      "variance_kept": 0.996643,
+      "sha256": "097396fbe5b724439d2315734ec4327a98744530cf293c6294b96b92ad14d9c9"
+    }
+  ],
+  "ignored_stale_computations": [
+    {
+      "batch_id": "BAT-BETA-02",
+      "computation_id": "CALC-BETA-OLD-LATE",
+      "run_id": "RUN-BETA-OLD-LATE",
+      "returned_late": true,
+      "bound_wiring": [
+        1,
+        0,
+        2,
+        3,
+        4
+      ],
+      "bound_code": "W-1-0-2-3-4",
+      "variance_kept": 0.995856,
+      "ignored": true,
+      "ignore_reason": "late_returned_old_computation_not_counted"
+    }
+  ]
+}

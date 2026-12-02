@@ -30,6 +30,24 @@ def workflow():
         "observation": contract.Observation.model_json_schema(),
         "parameters": contract.Parameters.model_json_schema(),
         "handoff_rule": decision.RULE,
+        "wiring_reconciliation": {
+            "summary": "换线探头的频带归属按同次触键对照跨批对到标准探头；枚举全部 5!=120 种接法，"
+                       "返回舍弃对照最少的所有接法；旧归属仍唯一的批次照发，其余停发，已签报告留原依据，"
+                       "失效批次按新归属重算并过 variance_kept>=0.82 原门槛才恢复，晚回旧计算不计。",
+            "endpoints": [
+                "POST /api/wiring/cases",
+                "GET /api/wiring/cases",
+                "GET /api/wiring/cases/{case_id}",
+                "POST /api/wiring/cases/{case_id}/controls",
+                "GET /api/wiring/cases/{case_id}/controls",
+                "POST /api/wiring/cases/{case_id}/assess",
+                "GET /api/wiring/cases/{case_id}/readback",
+            ],
+            "permutation_count": 120,
+            "default_tolerance_rmse": 2.0,
+            "gate_threshold": decision.RULE["threshold"],
+            "demo_script": "python -m scripts.probe_wiring_incident",
+        },
     }
 
 

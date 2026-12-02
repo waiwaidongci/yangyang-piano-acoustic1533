@@ -19,6 +19,11 @@ async def lifespan(_app):
                 seed()
             except Exception:
                 logging.getLogger(__name__).exception("Demo seed failed")
+            try:
+                from scripts.seed_wiring_case import seed_wiring_case
+                seed_wiring_case()
+            except Exception:
+                logging.getLogger(__name__).exception("Probe-wiring case seed failed")
         yield
     finally:
         client.close()

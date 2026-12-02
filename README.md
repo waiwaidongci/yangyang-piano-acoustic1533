@@ -41,6 +41,39 @@ curl --fail http://127.0.0.1:18234/api/auth/login \
 
 后续请求需提供 `Authorization: Bearer <access_token>`。读接口使用 `limit`、`offset` 分页。数据名称在同一工程内唯一，重复上传相同内容返回同一批次 ID。
 
+## 换线探头的频带归属与对照冲突处置
+
+外场探头换过线后，五个频带名（`band_125…band_2000`）会印到错误的物理通道上。系统把一条接线路径表示为 5 个频带的一个排列 `w`（`w[j]` 是第 `j` 个记录通道实际承载的标准频带序号），共 `5! = 120` 种，全部精确枚举，不做启发式猜测。
+
+同一次琴槌触键由换线探头与标准探头 `STD-GRAND-01` 各测一条五频带能量向量，构成一条**对照记录**；单条对照只给出可能配对，跨批次把全部对照对到同一标准探头后，按 RMSE 容差（默认 2.0）判定某接法能否解释该对照。晚到对照让路径冲突时，对每个接法统计无法解释、必须舍弃的对照数，返回**舍弃数最少的全部接法**（可能不止一种）。批次处置口径与任务交接一致：
+
+- 旧归属在加入晚到对照后仍是**唯一**最少舍弃接法 → 批次照发（`continue_release`）。
+- 最少舍弃接法有多种、归属不唯一 → 批次停发（`held_ambiguous`），回读列出全部等优接法及各自舍弃的对照。
+- 出现唯一新归属、旧归属被推翻 → 批次停发并按新归属重算 PCA 压缩载荷；`variance_kept ≥ 0.82` 原门槛才恢复交接（`resumed`），否则继续停发（`held_conflict`）。
+- 已签署报告永不改写，始终保留原归属、原指标与输入 SHA-256 依据（`frozen_signed_report`）；冲突后才晚回、仍绑定旧归属的旧计算一律标记 `ignored`，不作为恢复依据。
+
+| 端点 | 角色 | 说明 |
+|---|---|---|
+| `POST /api/wiring/cases` | analyst | 建对账案例，给定 `name`、`threshold`（默认 0.82）、`tolerance`（默认 2.0） |
+| `GET /api/wiring/cases` / `/{id}` | 任意登录用户 | 案例列表 / 详情（对照数、决策数、决策快照） |
+| `POST /api/wiring/cases/{id}/controls` | analyst | 批量入账同次触键对照；按 `(case, control_id)` 幂等 upsert；案例已决策后拒绝新入账（`case_decided`） |
+| `GET /api/wiring/cases/{id}/controls` | 任意登录用户 | 按入账序号回读对照 |
+| `POST /api/wiring/cases/{id}/assess` | analyst | 提交各批次（`old_wiring`、可选内联 `rows` 或 `dataset_id`、`signed_report`、`late_computations`），枚举全部最优接法、执行批次政策与门槛重算，持久化决策快照 |
+| `GET /api/wiring/cases/{id}/readback` | 任意登录用户 | 回读停发缘由与涉及对照、全部等优接法、冻结报告与作废旧计算 |
+
+核心纯逻辑在 `backend/src/domain/wiring.py`（排列枚举、对照打分、最少舍弃枚举、批次政策、PCA 重算），确定性演练场景在 `backend/src/domain/wiring_scenario.py`，表结构见 `backend/migrations/003_probe_wiring.sql`。
+
+### 内置班次演练的回读结论（固定种子 20261202，41 条对照 / 23 条晚到）
+
+运行 `cd backend && python -m scripts.probe_wiring_incident` 会复现整起事件并写出 `backend/reports/probe-wiring-readback.json` 与 `.md`；`python -m scripts.seed_wiring_case` 可把同一案例载入 PostgreSQL（`SEED_DEMO=true` 启动时自动装载）。结果：
+
+- `BAT-ALPHA-01`（P-ALPHA，旧接法 `W-0-1-2-4-3`，1000↔2000）：8 条对照全部满足、最少舍弃 0、接法唯一 → **照发**；已签 `RPT-ALPHA-01`（variance_kept=0.99772）留原依据。
+- `BAT-BETA-02`（P-BETA，旧 `W-1-0-2-3-4`，125↔250）：晚到 7 条支持反序路径 `W-4-3-2-1-0`；全局最少舍弃 **4**（恰好舍弃 4 条 on-time 对照 `CTL-B-ON01..04`），最优接法唯一 → 按新归属重算 variance_kept=0.995856 ≥ 0.82 → **恢复交接**；已签 `RPT-BETA-01` 冻结；晚回旧计算 `CALC-BETA-OLD-LATE`（绑旧接法）**不计**。
+- `BAT-GAMMA-03`（P-GAMMA，旧 `W-2-3-4-0-1`）：8 条晚到对照平分两支，**两种接法并列最少舍弃 7**：`W-1-2-3-4-0`（舍弃 `CTL-C-ON01..03` 与 `CTL-C2-LA01..04`）与 `W-4-0-1-2-3`（舍弃 `CTL-C-ON01..03` 与 `CTL-C1-LA01..04`）→ 归属不唯一，**停发**；已签 `RPT-GAMMA-01`（0.996643）留原依据。
+- `BAT-DELTA-04`（P-DELTA，旧 `W-0-2-1-3-4`）：唯一新接法 `W-3-4-0-1-2`，最少舍弃 5（`CTL-D-ON01..05`）；按新归属重算 variance_kept=**0.444526 < 0.82** → **停发（门槛未过）**；该批旧计算本就因未过门槛被拒，无已签报告。
+
+当前停发批次为 `BAT-GAMMA-03`（`multiple_minimum_discard_wirings`，涉及 11 条对照）与 `BAT-DELTA-04`（`new_attribution_below_threshold`，涉及 11 条对照）；完整清单见生成的回读报告与 `GET /api/wiring/cases/{id}/readback`。说明：对标准化 PCA，频带列置换不改变解释方差谱，换线纠正改变的是带名载荷与归属依据；门槛仍是每批重算必须满足的原验收线。
+
 ## 观测与算法
 
 每行均需提供批次内唯一的 `id`。范围、参数默认值和错误由 `/api/workflow` 与 API 共同约束。
